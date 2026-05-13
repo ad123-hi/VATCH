@@ -1,0 +1,6 @@
+/ -> signup
+/shop -> shop page 
+/users/cart -> cart page
+/admin -> admin dashboard
+/owner/products -> owner products management page
+/owner/admin -> sshow admin panel to create products

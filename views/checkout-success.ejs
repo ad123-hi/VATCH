@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Placed - VATCH</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <main class="success-page">
+    <div class="success-card">
+
+      <div class="success-icon">✓</div>
+
+      <p class="success-eyebrow">order confirmed</p>
+
+      <h1>Your order has been placed successfully</h1>
+
+      <p class="success-message">
+        Thank you for shopping with Vatch.
+        Your order has been confirmed and will be processed shortly.
+      </p>
+
+      <div class="success-summary">
+        <div>
+          <span>Items Ordered</span>
+          <strong><%= order.totalItems %></strong>
+        </div>
+
+        <div>
+          <span>Placed On</span>
+          <strong><%= order.placedAt.toDateString() %></strong>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="/shop" class="back-shop-btn">Continue Shopping</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

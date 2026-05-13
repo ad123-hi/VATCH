@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vatch Admin Panel</title>
+  <meta name="cache-buster" content="v2">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .admin-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      width: 280px;
+      background: white;
+      box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .admin-brand::before {
+      content: 'â';
+      font-size: 1.25rem;
+    }
+
+    .admin-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .admin-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      color: #64748b;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .admin-nav a:hover {
+      background: #f1f5f9;
+      color: #3b82f6;
+      transform: translateX(4px);
+    }
+
+    .admin-nav a.active {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+    }
+
+    .admin-main {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .admin-topbar {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-topbar h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-topbar p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .admin-user {
+      text-align: right;
+      color: #64748b;
+      font-size: 0.875rem;
+    }
+
+    .admin-user strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .admin-section {
+      margin-bottom: 2rem;
+    }
+
+    .admin-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .form-grid input {
+      padding: 0.75rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+
+    .form-grid input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      background: white;
+    }
+
+    .admin-submit {
+      padding: 1rem 2rem;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      box-shadow: 0 4px 6px rgba(59, 130, 246, 0.1);
+      align-self: flex-start;
+    }
+
+    .admin-submit:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #3b82f6;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card h3 {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    @media (max-width: 768px) {
+      .admin-shell {
+        flex-direction: column;
+      }
+      
+      .admin-sidebar {
+        width: 100%;
+        padding: 1rem;
+      }
+      
+      .admin-main {
+        padding: 1rem;
+      }
+      
+      .admin-topbar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .admin-user {
+        text-align: center;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">Admin Panel</div>
+      <nav class="admin-nav">
+        <a href="/admin" class="active">Dashboard</a>
+        <a href="/owners/create">Create Owner</a>
+        <a href="#create-product">Create Product</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Manage product listings and system settings.</p>
+        </div>
+        <div class="admin-user">Logged in as<br><strong><%= user.fullName || user.email %></strong></div>
+      </header>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <h3>Total Products</h3>
+          <div class="stat-value">48</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Owners</h3>
+          <div class="stat-value">12</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Orders</h3>
+          <div class="stat-value">256</div>
+        </div>
+      </div>
+
+      <section class="admin-section" id="create-product">
+        <div class="admin-card">
+          <div class="card-header">
+            <div>
+              <h2>Create New Product</h2>
+              <p>Enter the product details and save to the catalog.</p>
+            </div>
+          </div>
+
+          <form action="/admin/create-product" method="post" class="admin-form">
+            <div class="form-grid">
+              <label>
+                Product Image URL
+                <input type="text" name="image" placeholder="https://example.com/image.jpg" />
+              </label>
+              <label>
+                Product Name
+                <input type="text" name="name" placeholder="Product Name" required />
+              </label>
+              <label>
+                Product Price
+                <input type="number" name="price" placeholder="99.99" required />
+              </label>
+              <label>
+                Discount Price
+                <input type="number" name="discount" placeholder="79.99" />
+              </label>
+              <label>
+                Background Color
+                <input type="text" name="bgcolor" placeholder="#fde68a" />
+              </label>
+              <label>
+                Panel Color
+                <input type="text" name="panelcolor" placeholder="#fb7185" />
+              </label>
+              <label>
+                Text Color
+                <input type="text" name="textcolor" placeholder="#111827" />
+              </label>
+            </div>
+
+            <button type="submit" class="admin-submit">Create Product</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script>
+    // Force styling to apply
+    document.addEventListener('DOMContentLoaded', function() {
+      // Remove any existing stylesheets that might conflict
+      const existingStylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+      existingStylesheets.forEach(sheet => {
+        if (sheet.href.includes('/stylesheets/style.css')) {
+          sheet.disabled = true;
+        }
+      });
+      
+      // Force body styling
+      document.body.style.cssText = `
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+        min-height: 100vh !important;
+        color: #1e293b !important;
+        line-height: 1.6 !important;
+      `;
+      
+      // Force admin shell styling
+      const adminShell = document.querySelector('.admin-shell');
+      if (adminShell) {
+        adminShell.style.cssText = `
+          display: flex !important;
+          min-height: 100vh !important;
+        `;
+      }
+      
+      // Force sidebar styling
+      const sidebar = document.querySelector('.admin-sidebar');
+      if (sidebar) {
+        sidebar.style.cssText = `
+          width: 280px !important;
+          background: white !important;
+          box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1) !important;
+          padding: 2rem !important;
+          display: flex !important;
+          flex-direction: column !important;
+        `;
+      }
+      
+      // Force main content styling
+      const mainContent = document.querySelector('.admin-main');
+      if (mainContent) {
+        mainContent.style.cssText = `
+          flex: 1 !important;
+          padding: 2rem !important;
+          overflow-y: auto !important;
+        `;
+      }
+      
+      console.log('Admin panel styling forced to apply');
+    });
+  </script>
+</body>
+</html>

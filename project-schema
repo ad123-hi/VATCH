@@ -1,0 +1,18 @@
+USERMODEL:
+full name
+email
+password
+cart
+isadmin
+orders-array
+cotact
+picture-database
+
+PRODUCTS:
+name
+price
+discounted price
+bg color
+panel color 
+text color
+image
